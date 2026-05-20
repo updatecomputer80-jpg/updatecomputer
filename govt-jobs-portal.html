@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>সরকারি চাকরি | Alljobs by Teletalk</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@300;400;500;600;700&family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --primary: #006a4e;
+      --primary-dark: #004d38;
+      --primary-light: #e6f4f0;
+      --accent: #f42a41;
+      --accent2: #f7941d;
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --text: #1a1a2e;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --shadow: 0 2px 12px rgba(0,106,78,0.08);
+      --shadow-hover: 0 8px 30px rgba(0,106,78,0.18);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      background: var(--primary);
+      position: sticky; top: 0; z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+    .nav-inner {
+      max-width: 1200px; margin: auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 20px; height: 62px;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 10px; text-decoration: none;
+    }
+    .logo-icon {
+      width: 40px; height: 40px; background: white; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; color: var(--primary); font-size: 18px;
+    }
+    .logo-text { color: white; }
+    .logo-text strong { font-size: 1.2rem; font-weight: 700; display: block; line-height: 1.1; }
+    .logo-text span { font-size: 0.7rem; opacity: 0.8; }
+    .nav-links {
+      display: flex; gap: 4px; list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.85); text-decoration: none;
+      padding: 8px 14px; border-radius: 6px; font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      background: rgba(255,255,255,0.18); color: white;
+    }
+    .nav-links a.active { font-weight: 600; }
+    .nav-btn {
+      background: white; color: var(--primary); border: none;
+      padding: 8px 18px; border-radius: 6px; font-weight: 600;
+      cursor: pointer; font-family: inherit; font-size: 0.88rem;
+      transition: all 0.2s;
+    }
+    .nav-btn:hover { background: #e0f2ec; }
+
+    /* ── HERO / FILTER ── */
+    .hero {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, #008c6a 100%);
+      padding: 36px 20px 30px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -60px; right: -60px;
+      width: 280px; height: 280px; border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+    }
+    .hero::after {
+      content: '';
+      position: absolute; bottom: -40px; left: 10%;
+      width: 180px; height: 180px; border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+    }
+    .hero-inner { max-width: 1200px; margin: auto; position: relative; z-index: 1; }
+    .hero h1 {
+      color: white; font-size: 1.7rem; font-weight: 700; margin-bottom: 6px;
+    }
+    .hero p { color: rgba(255,255,255,0.8); font-size: 0.95rem; margin-bottom: 22px; }
+
+    .search-bar {
+      display: flex; gap: 10px; max-width: 760px;
+    }
+    .search-bar input {
+      flex: 1; padding: 12px 18px; border-radius: 8px; border: none;
+      font-size: 0.95rem; font-family: inherit; outline: none;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+    .search-bar select {
+      padding: 12px 14px; border-radius: 8px; border: none;
+      font-size: 0.88rem; font-family: inherit; outline: none;
+      background: white; cursor: pointer; min-width: 160px;
+    }
+    .search-btn {
+      padding: 12px 24px; background: var(--accent); color: white;
+      border: none; border-radius: 8px; font-weight: 600; cursor: pointer;
+      font-family: inherit; font-size: 0.95rem; transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .search-btn:hover { background: #d01e33; }
+
+    .stats-row {
+      display: flex; gap: 24px; margin-top: 20px; flex-wrap: wrap;
+    }
+    .stat { color: rgba(255,255,255,0.9); font-size: 0.88rem; }
+    .stat strong { color: white; font-size: 1.1rem; }
+
+    /* ── MAIN LAYOUT ── */
+    .main { max-width: 1200px; margin: 30px auto; padding: 0 20px; display: flex; gap: 24px; }
+
+    /* ── SIDEBAR ── */
+    .sidebar { width: 270px; flex-shrink: 0; }
+    .filter-card {
+      background: var(--card); border-radius: 12px; padding: 20px;
+      box-shadow: var(--shadow); margin-bottom: 18px;
+    }
+    .filter-card h3 {
+      font-size: 0.95rem; font-weight: 700; color: var(--primary);
+      margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid var(--primary-light);
+    }
+    .filter-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 0; border-bottom: 1px solid var(--border); cursor: pointer;
+    }
+    .filter-item:last-child { border-bottom: none; }
+    .filter-label { font-size: 0.88rem; display: flex; align-items: center; gap: 8px; }
+    .filter-label input[type=checkbox] { accent-color: var(--primary); width: 15px; height: 15px; }
+    .filter-count {
+      background: var(--primary-light); color: var(--primary);
+      font-size: 0.75rem; font-weight: 600; padding: 2px 8px; border-radius: 20px;
+    }
+    .filter-apply {
+      width: 100%; padding: 10px; background: var(--primary); color: white;
+      border: none; border-radius: 8px; font-weight: 600; cursor: pointer;
+      font-family: inherit; margin-top: 14px; transition: all 0.2s;
+    }
+    .filter-apply:hover { background: var(--primary-dark); }
+
+    /* ── JOB LIST ── */
+    .jobs-area { flex: 1; }
+    .jobs-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .jobs-title { font-size: 1.05rem; font-weight: 700; color: var(--text); }
+    .jobs-title span { color: var(--text-muted); font-weight: 400; font-size: 0.9rem; }
+    .sort-select {
+      padding: 8px 12px; border: 1px solid var(--border); border-radius: 7px;
+      font-family: inherit; font-size: 0.88rem; background: white; outline: none;
+      cursor: pointer;
+    }
+
+    /* ── JOB CARD ── */
+    .job-card {
+      background: var(--card); border-radius: 12px; padding: 20px;
+      box-shadow: var(--shadow); margin-bottom: 14px;
+      border: 1px solid var(--border); display: flex; gap: 16px;
+      transition: all 0.25s; cursor: pointer; position: relative; overflow: hidden;
+    }
+    .job-card::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+      width: 4px; background: var(--primary); transform: scaleY(0);
+      transition: transform 0.25s; transform-origin: bottom;
+    }
+    .job-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); border-color: #c8e6de; }
+    .job-card:hover::before { transform: scaleY(1); }
+
+    .org-logo {
+      width: 58px; height: 58px; border-radius: 10px;
+      background: var(--primary-light); display: flex; align-items: center;
+      justify-content: center; font-size: 1.6rem; flex-shrink: 0;
+      border: 1px solid #c8e6de;
+    }
+    .job-info { flex: 1; min-width: 0; }
+    .job-title {
+      font-size: 1rem; font-weight: 700; color: var(--text);
+      margin-bottom: 4px; line-height: 1.3;
+    }
+    .job-org { font-size: 0.88rem; color: var(--primary); font-weight: 500; margin-bottom: 8px; }
+    .job-meta {
+      display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 10px;
+    }
+    .meta-item {
+      display: flex; align-items: center; gap: 5px;
+      font-size: 0.8rem; color: var(--text-muted);
+    }
+    .meta-item svg { width: 13px; height: 13px; }
+    .job-tags { display: flex; gap: 7px; flex-wrap: wrap; }
+    .tag {
+      padding: 3px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 500;
+    }
+    .tag-type { background: var(--primary-light); color: var(--primary); }
+    .tag-dept { background: #fef3e2; color: #b45309; }
+    .tag-new { background: #fee2e2; color: #dc2626; }
+
+    .job-aside {
+      display: flex; flex-direction: column; align-items: flex-end;
+      justify-content: space-between; min-width: 130px; flex-shrink: 0;
+    }
+    .deadline-badge {
+      background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa;
+      padding: 5px 10px; border-radius: 7px; font-size: 0.75rem; font-weight: 600;
+      text-align: center;
+    }
+    .deadline-badge.urgent { background: #fee2e2; color: #dc2626; border-color: #fca5a5; }
+    .deadline-label { font-size: 0.7rem; display: block; font-weight: 400; margin-bottom: 2px; }
+    .apply-btn {
+      background: var(--primary); color: white; border: none;
+      padding: 9px 20px; border-radius: 8px; font-weight: 600;
+      cursor: pointer; font-family: inherit; font-size: 0.85rem;
+      transition: all 0.2s; width: 100%;
+    }
+    .apply-btn:hover { background: var(--primary-dark); }
+
+    /* ── PAGINATION ── */
+    .pagination {
+      display: flex; gap: 6px; justify-content: center; margin-top: 28px;
+    }
+    .page-btn {
+      width: 38px; height: 38px; border-radius: 8px; border: 1px solid var(--border);
+      background: white; cursor: pointer; font-family: inherit; font-size: 0.88rem;
+      display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+    }
+    .page-btn:hover, .page-btn.active {
+      background: var(--primary); color: white; border-color: var(--primary);
+    }
+    .page-btn.active { font-weight: 700; }
+
+    /* ── BANNER STRIP ── */
+    .category-strip {
+      background: white; border-bottom: 1px solid var(--border);
+    }
+    .category-inner {
+      max-width: 1200px; margin: auto; padding: 0 20px;
+      display: flex; gap: 4px; overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .category-inner::-webkit-scrollbar { display: none; }
+    .cat-btn {
+      white-space: nowrap; padding: 12px 16px; background: none; border: none;
+      font-family: inherit; font-size: 0.88rem; color: var(--text-muted);
+      cursor: pointer; border-bottom: 3px solid transparent; transition: all 0.2s;
+    }
+    .cat-btn:hover { color: var(--primary); }
+    .cat-btn.active { color: var(--primary); border-bottom-color: var(--primary); font-weight: 600; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0d2b22; color: rgba(255,255,255,0.7);
+      padding: 40px 20px 20px; margin-top: 50px;
+    }
+    .footer-inner { max-width: 1200px; margin: auto; }
+    .footer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; margin-bottom: 28px; }
+    .footer-col h4 { color: white; font-size: 0.95rem; margin-bottom: 14px; }
+    .footer-col a {
+      display: block; color: rgba(255,255,255,0.6); text-decoration: none;
+      font-size: 0.85rem; margin-bottom: 8px; transition: color 0.2s;
+    }
+    .footer-col a:hover { color: white; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1); padding-top: 18px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.82rem; flex-wrap: wrap; gap: 8px;
+    }
+    .footer-logo { color: white; font-size: 1.1rem; font-weight: 700; }
+
+    @media(max-width: 900px) {
+      .sidebar { display: none; }
+      .footer-grid { grid-template-columns: repeat(2,1fr); }
+      .job-aside { min-width: auto; }
+    }
+    @media(max-width: 600px) {
+      .nav-links { display: none; }
+      .search-bar { flex-wrap: wrap; }
+      .search-bar select { min-width: 120px; }
+      .job-card { flex-direction: column; }
+      .job-aside { flex-direction: row; align-items: center; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">AJ</div>
+      <div class="logo-text">
+        <strong>Alljobs</strong>
+        <span>by Teletalk</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#">হোম</a></li>
+      <li><a href="#" class="active">সরকারি চাকরি</a></li>
+      <li><a href="#">বেসরকারি চাকরি</a></li>
+      <li><a href="#">ব্যাংক চাকরি</a></li>
+      <li><a href="#">সার্কুলার</a></li>
+      <li><a href="#">রেজাল্ট</a></li>
+    </ul>
+    <button class="nav-btn">লগইন / রেজিস্ট্রেশন</button>
+  </div>
+</nav>
+
+<!-- CATEGORY STRIP -->
+<div class="category-strip">
+  <div class="category-inner">
+    <button class="cat-btn active">সকল সরকারি</button>
+    <button class="cat-btn">বিসিএস / ক্যাডার</button>
+    <button class="cat-btn">মন্ত্রণালয়</button>
+    <button class="cat-btn">সশস্ত্র বাহিনী</button>
+    <button class="cat-btn">পুলিশ / আনসার</button>
+    <button class="cat-btn">শিক্ষা প্রতিষ্ঠান</button>
+    <button class="cat-btn">ব্যাংক ও আর্থিক</button>
+    <button class="cat-btn">স্বাস্থ্য সেবা</button>
+    <button class="cat-btn">তিতাস/পেট্রোবাংলা</button>
+    <button class="cat-btn">বিদেশে চাকরি</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <h1>সরকারি চাকরির বিজ্ঞপ্তি</h1>
+    <p>বাংলাদেশের সকল সরকারি চাকরির সার্কুলার এক জায়গায়</p>
+    <div class="search-bar">
+      <input type="text" placeholder="পদের নাম বা প্রতিষ্ঠান খুঁজুন..."/>
+      <select>
+        <option>সকল বিভাগ</option>
+        <option>ঢাকা</option>
+        <option>চট্টগ্রাম</option>
+        <option>রাজশাহী</option>
+        <option>খুলনা</option>
+        <option>বরিশাল</option>
+        <option>সিলেট</option>
+        <option>রংপুর</option>
+        <option>ময়মনসিংহ</option>
+      </select>
+      <button class="search-btn">🔍 খুঁজুন</button>
+    </div>
+    <div class="stats-row">
+      <div class="stat"><strong>২,৪৭৮</strong><br/>সক্রিয় সার্কুলার</div>
+      <div class="stat"><strong>৩৮,৫০০+</strong><br/>মোট পদ</div>
+      <div class="stat"><strong>৪২</strong><br/>আজকের নতুন</div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="filter-card">
+      <h3>🏢 মন্ত্রণালয়/বিভাগ</h3>
+      <div class="filter-item"><label class="filter-label"><input type="checkbox" checked/>জনপ্রশাসন মন্ত্রণালয়</label><span class="filter-count">124</span></div>
+      <div class="filter-item"><label class="filter-label"><input type="checkbox"/>স্বাস্থ্য ও পরিবার</label><span class="filter-count">89</span></div>
+      <div class="filter-item"><label class="filter-label"><input type="checkbox"/>শিক্ষা মন্ত্রণালয়</label><span class="filter-count">203</span></div>
+      <div class="filter-item"><label class="filter-label"><input type="checkbox"/>অর্থ মন্ত্রণালয়</label><span class="filter-count">56</span></div>
+      <div class="filter-item"><label class="filter-label"><input type="checkbox"/>স্বরাষ্ট্র মন্ত্রণালয়</label><span class="filter-count">77</span></div>
+      <div class="filter-item"><label class="filter-label"><input type="checkbox"/>কৃষি মন্ত্রণালয়</label><span class="filter-count">48</span></div>
+      <button class="filter-apply">ফিল্টার প্রয়োগ করুন</button>
+    </div>
+
+    <div class="filter-card">
+      <h3>📚 শিক্ষাগত যোগ্যতা</h3>
+      <div class="filter-item"><label class="filter-label"><input type="checkbox"/>এসএসসি / সমমান</label><span class="filter-count">312</span></div>
+      <div class="filter-item"><label class="filter-label"><input type="checkbox"/>এইচএসসি / সমমান</label><span class="filter-count">245</span></div>
+      <div class="filter-item"><label class="filter-label"><input type="checkbox" checked/>স্নাতক</label><span class="filter-count">890</span></div>
+      <div class="filter-item"><label class="filter-label"><input type="checkbox"/>স্নাতকোত্তর</label><span class="filter-count">421</span></div>
+      <button class="filter-apply">ফিল্টার প্রয়োগ করুন</button>
+    </div>
+
+    <div class="filter-card">
+      <h3>💰 বেতন স্কেল</h3>
+      <div class="filter-item"><label class="filter-label"><input type="checkbox"/>গ্রেড ৯-১০</label><span class="filter-count">156</span></div>
+      <div class="filter-item"><label class="filter-label"><input type="checkbox"/>গ্রেড ১১-১৬</label><span class="filter-count">342</span></div>
+      <div class="filter-item"><label class="filter-label"><input type="checkbox"/>গ্রেড ১৭-২০</label><span class="filter-count">210</span></div>
+      <button class="filter-apply">ফিল্টার প্রয়োগ করুন</button>
+    </div>
+  </aside>
+
+  <!-- JOB LIST -->
+  <section class="jobs-area">
+    <div class="jobs-header">
+      <div class="jobs-title">সরকারি চাকরি <span>(২,৪৭৮টি সার্কুলার পাওয়া গেছে)</span></div>
+      <select class="sort-select">
+        <option>সর্বশেষ প্রকাশিত</option>
+        <option>আবেদনের শেষ তারিখ</option>
+        <option>পদ সংখ্যা</option>
+      </select>
+    </div>
+
+    <!-- Cards -->
+    <div id="jobList"></div>
+
+    <!-- Pagination -->
+    <div class="pagination">
+      <button class="page-btn">‹</button>
+      <button class="page-btn active">১</button>
+      <button class="page-btn">২</button>
+      <button class="page-btn">৩</button>
+      <button class="page-btn">৪</button>
+      <button class="page-btn">৫</button>
+      <button class="page-btn">›</button>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Alljobs by Teletalk</h4>
+        <p style="font-size:.85rem;line-height:1.7;">বাংলাদেশের সকল সরকারি ও বেসরকারি চাকরির একক প্ল্যাটফর্ম। টেলিটক বাংলাদেশ লিমিটেড কর্তৃক পরিচালিত।</p>
+      </div>
+      <div class="footer-col">
+        <h4>দ্রুত লিংক</h4>
+        <a href="#">সরকারি চাকরি</a>
+        <a href="#">বেসরকারি চাকরি</a>
+        <a href="#">আবেদন ট্র্যাকিং</a>
+        <a href="#">রেজাল্ট ও নোটিস</a>
+      </div>
+      <div class="footer-col">
+        <h4>সহায়তা</h4>
+        <a href="#">আমাদের সম্পর্কে</a>
+        <a href="#">যোগাযোগ করুন</a>
+        <a href="#">গোপনীয়তা নীতি</a>
+        <a href="#">ব্যবহারের শর্তাবলী</a>
+      </div>
+      <div class="footer-col">
+        <h4>যোগাযোগ</h4>
+        <a href="#">📞 16641</a>
+        <a href="#">✉️ support@teletalk.com.bd</a>
+        <a href="#">🌐 alljobs.teletalk.com.bd</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-logo">Alljobs by Teletalk</span>
+      <span>© ২০২৫ Teletalk Bangladesh Limited. সর্বস্বত্ব সংরক্ষিত।</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const jobs = [
+    { emoji: "🏛️", title: "সহকারী সচিব / সিনিয়র সহকারী সচিব", org: "বাংলাদেশ সরকার – জনপ্রশাসন মন্ত্রণালয়", location: "ঢাকা", posts: "৪৫টি পদ", deadline: "৩০ মে ২০২৫", dept: "বিসিএস ক্যাডার", isNew: true, isUrgent: false },
+    { emoji: "🏥", title: "সহকারী সার্জন (মেডিকেল অফিসার)", org: "স্বাস্থ্য ও পরিবার কল্যাণ মন্ত্রণালয়", location: "সারাদেশ", posts: "২৪৮টি পদ", deadline: "২ জুন ২০২৫", dept: "স্বাস্থ্য সেবা", isNew: true, isUrgent: false },
+    { emoji: "🎓", title: "প্রভাষক (বিভিন্ন বিষয়)", org: "সরকারি কলেজ – শিক্ষা মন্ত্রণালয়", location: "সারাদেশ", posts: "১,৩৪০টি পদ", deadline: "১৫ মে ২০২৫", dept: "শিক্ষা", isNew: false, isUrgent: true },
+    { emoji: "🏦", title: "সিনিয়র অফিসার / অফিসার", org: "বাংলাদেশ ব্যাংক", location: "ঢাকা", posts: "৫৬টি পদ", deadline: "২০ মে ২০২৫", dept: "ব্যাংকিং", isNew: false, isUrgent: true },
+    { emoji: "🚔", title: "সাব-ইন্সপেক্টর অব পুলিশ (এসআই)", org: "বাংলাদেশ পুলিশ – স্বরাষ্ট্র মন্ত্রণালয়", location: "সারাদেশ", posts: "১৫০টি পদ", deadline: "৫ জুন ২০২৫", dept: "পুলিশ বাহিনী", isNew: true, isUrgent: false },
+    { emoji: "⚡", title: "সহকারী প্রকৌশলী (বৈদ্যুতিক / যান্ত্রিক)", org: "বাংলাদেশ বিদ্যুৎ উন্নয়ন বোর্ড (BPDB)", location: "ঢাকা / চট্টগ্রাম", posts: "৭৮টি পদ", deadline: "১ জুন ২০২৫", dept: "প্রকৌশল", isNew: true, isUrgent: false },
+    { emoji: "🌾", title: "কৃষি সম্প্রসারণ অফিসার", org: "কৃষি সম্প্রসারণ অধিদপ্তর", location: "সারাদেশ", posts: "৩২০টি পদ", deadline: "৮ জুন ২০২৫", dept: "কৃষি", isNew: false, isUrgent: false },
+    { emoji: "📊", title: "পরিসংখ্যান অফিসার / তদন্ত কর্মকর্তা", org: "বাংলাদেশ পরিসংখ্যান ব্যুরো (BBS)", location: "ঢাকা ও জেলা", posts: "৯২টি পদ", deadline: "১২ জুন ২০২৫", dept: "পরিসংখ্যান", isNew: false, isUrgent: false },
+  ];
+
+  function renderJobs() {
+    const list = document.getElementById('jobList');
+    list.innerHTML = jobs.map(j => `
+      <div class="job-card" onclick="alert('আবেদন ফর্ম: ${j.title}')">
+        <div class="org-logo">${j.emoji}</div>
+        <div class="job-info">
+          <div class="job-title">${j.title}</div>
+          <div class="job-org">🏢 ${j.org}</div>
+          <div class="job-meta">
+            <span class="meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/><circle cx="12" cy="11" r="3"/></svg>
+              ${j.location}
+            </span>
+            <span class="meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+              ${j.posts}
+            </span>
+          </div>
+          <div class="job-tags">
+            <span class="tag tag-type">সরকারি</span>
+            <span class="tag tag-dept">${j.dept}</span>
+            ${j.isNew ? '<span class="tag tag-new">নতুন</span>' : ''}
+          </div>
+        </div>
+        <div class="job-aside">
+          <div class="deadline-badge ${j.isUrgent ? 'urgent' : ''}">
+            <span class="deadline-label">আবেদনের শেষ তারিখ</span>
+            ${j.deadline}
+          </div>
+          <button class="apply-btn" onclick="event.stopPropagation(); alert('আবেদন করুন: ${j.title}')">আবেদন করুন</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  renderJobs();
+
+  // Category filter buttons
+  document.querySelectorAll('.cat-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  // Pagination
+  document.querySelectorAll('.page-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.page-btn').forEach(b => b.classList.remove('active'));
+      if(!['‹','›'].includes(btn.textContent)) btn.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
